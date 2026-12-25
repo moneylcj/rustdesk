@@ -441,6 +441,16 @@ class _DesktopTabState extends State<DesktopTab>
   }
 
   @override
+  void onWindowMove() {
+    // The Linux main window is told about every move and resize step ("move"),
+    // but never that one has ended ("moved", "resized").
+    if (isLinux && tabType == DesktopTabType.main) {
+      _saveFrame();
+    }
+    super.onWindowMove();
+  }
+
+  @override
   void onWindowClose() async {
     mainWindowClose() async => await windowManager.hide();
     notMainWindowClose(WindowController windowController) async {
